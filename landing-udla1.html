@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:vtex="http://www.vtex.com.br/2009/vtex-common"
+    xmlns:vtex.cmc="http://www.vtex.com.br/2009/vtex-commerce" lang="es">
+
+<head>
+    <title>UDLA</title>
+    <vtex:template id="headerMeta" />
+    <vtex:template id="page-styles-landings" />
+    <link rel="stylesheet" type="text/css" href="/arquivos/landing-tottoloco-2019-1.css" />
+
+    <style>
+        :root {
+            --container-max: 1260px;
+            --gap-lg: 40px;
+            --gap-sm: 8px;
+            --card-bg: #fff;
+            --text: #111;
+        }
+
+        /* Helpers */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .section {
+            background: var(--card-bg);
+            margin: 10px auto;
+            padding: 7px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .desktop {
+            display: block;
+        }
+
+        .mobile {
+            display: none;
+        }
+
+        /* Banner */
+        .banner img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* Bloque de productos/íconos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 20px;
+            align-items: start;
+            justify-items: center;
+            margin: 30px auto;
+            width: 80%;
+        }
+
+        .product-grid .badge {
+            background: var(--card-bg);
+            text-align: center;
+        }
+
+        .product-grid .badge img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+        }
+
+        .product-grid .badge p {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-top: 6px;
+        }
+
+        /* Grillas de 2 columnas (mujer/hombre/billeteras-gorras-canguros) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap-lg);
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Cards con overlay y botón */
+        .btncontainer {
+            position: relative;
+            display: block;
+        }
+
+        .btncontainer img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btnoverlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .6);
+            opacity: 0;
+            transition: opacity .35s ease;
+        }
+
+        .btncontainer:hover .btnoverlay {
+            opacity: 1;
+        }
+
+        .btntext {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .vermas {
+            display: inline-block;
+            height: 40px;
+            line-height: 40px;
+            width: 110px;
+            background: #f5f5f5;
+            color: #111;
+            border-radius: 50px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Iconos tienda/envío/devolución/entrega */
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--gap-lg);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icons-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Ajustes específicos que tenías con la clase navidad */
+        .navidad {
+            position: relative;
+            top: -25px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .product-grid {
+                width: 90%;
+            }
+
+            .grid-2 {
+                gap: 20px;
+            }
+
+            .icons-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .desktop {
+                display: none;
+            }
+
+            .mobile {
+                display: block;
+            }
+
+            .navidad {
+                top: 0;
+            }
+
+            .section {
+                margin: 0;
+                padding: 7px 7px 0;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 15px;
+                width: 100%;
+                margin: 15px auto;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: var(--gap-sm);
+            }
+
+            .icons-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: var(--gap-sm);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <vtex:template id="sidePanel" />
+
+    <div class="_main-wrapper">
+        <vtex:template id="totto-new-header" />
+
+        <main class="navidad">
+            <vtex:contentPlaceHolder id="titulo_nuevo" />
+
+            <!-- Banners de cabecera -->
+            <section class="banner section container">
+                <figure>
+                    <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_UDLA01.jpg"
+                        alt="UDLA Banner 1">
+                </figure>
+                <figure class="separador">
+                    <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_UDLA03.jpg"
+                        alt="UDLA Banner 2">
+                </figure>
+            </section>
+
+            <!-- Íconos categoría -->
+            <section class="section">
+                <div class="product-grid">
+                    <div class="badge">
+                        <a href="#" aria-label="Ver ECO">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/ECOUDLA.jpg"
+                                alt="ECO">
+                        </a>
+                        <p>ECO</p>
+                    </div>
+                    <div class="badge">
+                        <a href="#" aria-label="Ver INNOVACIÓN">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/INNOVACIONUDLA.jpg"
+                                alt="INNOVACIÓN">
+                        </a>
+                        <p>INNOVACIÓN</p>
+                    </div>
+                    <div class="badge">
+                        <a href="#" aria-label="Ver CASUAL">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/CASUALUDLA.jpg"
+                                alt="CASUAL">
+                        </a>
+                        <p>CASUAL</p>
+                    </div>
+                    <div class="badge">
+                        <a href="#" aria-label="Ver DEPORTIVO">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/DEPORTIVOUDLA.jpg"
+                                alt="DEPORTIVO">
+                        </a>
+                        <p>DEPORTIVO</p>
+                    </div>
+                    <div class="badge">
+                        <a href="#" aria-label="Ver ACCESORIOS">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/ACCESORIOSUDLA.jpg"
+                                alt="ACCESORIOS">
+                        </a>
+                        <p>ACCESORIOS</p>
+                    </div>
+                    <div class="badge">
+                        <a href="#" aria-label="Ver VIAJE">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/VIAJEUDLA.jpg"
+                                alt="VIAJE">
+                        </a>
+                        <p>VIAJE</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tiempo de entrega -->
+            <section class="banner section container">
+                <figure>
+                    <a href="#">
+                        <img loading="lazy"
+                            src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_LANDING_TIEMPOENTREGA.jpg"
+                            alt="Tiempos de entrega">
+                    </a>
+                </figure>
+            </section>
+
+            <!-- Botón modal -->
+            <section class="banner section container">
+                <figure>
+                    <a href="#">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_BTNMODAL.jpg"
+                            alt="Abrir información">
+                    </a>
+                </figure>
+            </section>
+
+            <!-- Mujer: Ropa & Mochilas -->
+            <section class="section container">
+                <div class="grid-2">
+                    <div class="btncontainer desktop">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_ROPAMUJERUDLA.jpg"
+                            alt="Ropa Mujer">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">ROPA MUJER</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <div class="btncontainer desktop">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_MOCHILASUDLA.jpg"
+                            alt="Mochilas Mujer">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">MOCHILAS</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_MOCHILASMUJERMOVIL.jpg"
+                                alt="Mochilas Mujer Mobile">
+                        </a>
+                    </div>
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_ROPAMUJERMOVIL.jpg"
+                                alt="Ropa Mujer Mobile">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Asesoramiento -->
+            <section class="banner section container">
+                <figure>
+                    <a href="#">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_ASESORAMIENTO.jpg"
+                            alt="Asesoramiento">
+                    </a>
+                </figure>
+            </section>
+
+            <!-- Hombre: Mochilas & Ropa -->
+            <section class="section container">
+                <div class="grid-2">
+                    <div class="btncontainer desktop">
+                        <img loading="lazy"
+                            src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_MOCHILASHOMBRE.jpg"
+                            alt="Mochilas Hombre">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">MOCHILAS</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <div class="btncontainer desktop">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_ROPAHOMBRE.jpg"
+                            alt="Ropa Hombre">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">ROPA HOMBRE</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile (nota: el archivo original tenía espacio en el nombre) -->
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_mochilas%20hombremovil.jpg"
+                                alt="Mochilas Hombre Mobile">
+                        </a>
+                    </div>
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_ropahombremovil.jpg"
+                                alt="Ropa Hombre Mobile">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Billeteras / Gorras / Canguros -->
+            <section class="section container">
+                <div class="grid-2" style="grid-template-columns: repeat(3, minmax(0,1fr));">
+                    <div class="btncontainer desktop">
+                        <img loading="lazy"
+                            src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_BILLETERASUDLA.jpg"
+                            alt="Billeteras">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">BILLETERAS</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <div class="btncontainer desktop">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_GORRAS.jpg"
+                            alt="Gorras">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">GORRAS</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <div class="btncontainer desktop">
+                        <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_CANGUROUDLA.jpg"
+                            alt="Canguros">
+                        <div class="btnoverlay" aria-hidden="true">
+                            <div class="btntext">CANGUROS</div>
+                            <a class="vermas" href="#">Comprar</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_BILLETERASMOVIL.jpg"
+                                alt="Billeteras Mobile">
+                        </a>
+                    </div>
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_GORRASMOVIL.jpg"
+                                alt="Gorras Mobile">
+                        </a>
+                    </div>
+                    <div class="mobile">
+                        <a href="#">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/UDLA_CANGUROSMOVIL.jpg"
+                                alt="Canguros Mobile">
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medios de pago -->
+            <section class="banner section container">
+                <figure>
+                    <img loading="lazy" src="/arquivos/Landing-Cyber_agosto_2024_1_10.jpg" alt="Medios de pago">
+                </figure>
+            </section>
+
+            <!-- Iconos finales -->
+            <section class="section container">
+                <div class="icons-grid">
+                    <div>
+                        <a href="#" aria-label="Ver tiendas">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_Tienda.jpg"
+                                alt="Tienda">
+                        </a>
+                    </div>
+                    <div>
+                        <a href="#" aria-label="Ver envíos">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_Envio.jpg"
+                                alt="Envío">
+                        </a>
+                    </div>
+                    <div>
+                        <a href="#" aria-label="Ver devoluciones">
+                            <img loading="lazy"
+                                src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_Devolucion.jpg"
+                                alt="Devolución">
+                        </a>
+                    </div>
+                    <div>
+                        <a href="#" aria-label="Ver entregas">
+                            <img loading="lazy" src="https://tottoecuador.vteximg.com.br/arquivos/LANDING_Entrega.jpg"
+                                alt="Entrega">
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <vtex:template id="totto-new-footer-desktop" />
+        <vtex:template id="totto-new-footer-mobile" />
+    </div>
+
+    <vtex:template id="headerExtras" />
+    <vtex:template id="page-scripts-landings" />
+</body>
+
+</html>
